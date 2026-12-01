@@ -4,11 +4,11 @@
 - **Nama Pelajar / Student Name:** Mior Muhammad Firdaus Bin Muhamad Fadzli
 - **No. Pelajar / Student ID:** 2024626416
 - **Kod & Nama Kursus / Course:** IMS566 — Advanced Web Design Development and Content Management
-- **Jenis Tugasan / Assessment:** Individual Assignment (20%)
+- **Jenis Tugasan / Assessment:** Individual Assignment
 - **Organisasi Tema / System Theme:** Pusat Tuisyen Celik Ilmu MA & Mior (Nilai, Negeri Sembilan)
 - **Pelayar Sasaran / Target Browser:** Google Chrome (Desktop & Mobile Responsive)
-- **Live Website Link (GitHub Pages):** `https://<username>.github.io/celik-ilmu-fintrack/` *(kemas kini selepas publish)*
-- **GitHub Repository Link:** `https://github.com/<username>/celik-ilmu-fintrack` *(kemas kini selepas upload)*
+- **Live Website (GitHub Pages):** [https://miormayo.github.io/Celik-Ilmu-Fintrack/](https://miormayo.github.io/Celik-Ilmu-Fintrack/)
+- **GitHub Repository:** [https://github.com/miormayo/Celik-Ilmu-Fintrack](https://github.com/miormayo/Celik-Ilmu-Fintrack)
 
 ---
 
