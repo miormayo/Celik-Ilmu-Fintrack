@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Papan Pemuka Kewangan & Semakan Bil Bulanan Pusat Tuisyen Celik Ilmu MA & Mior.">
+    <meta name="author" content="Mior Muhammad Firdaus Bin Muhamad Fadzli (2024626416) - IMS566">
+    <title>Papan Pemuka | Celik Ilmu FinTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="protected">
+    <div class="app-wrapper" id="dashboardRoot">
+        
+    <aside class="sidebar-desktop">
+        <div class="sidebar-brand d-flex align-items-center gap-3">
+            <div class="sidebar-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+                <div class="fw-bold text-white lh-sm">CELIK ILMU</div>
+                <small class="text-white-50" style="font-size:0.74rem;">FinTrack MA &amp; Mior</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+            <div class="nav-section-label">Menu Pengurusan / Main Menu</div>
+            
+            <a href="dashboard.html" class="sidebar-link active">
+                <i class="bi bi-speedometer2"></i>
+                <div>
+                    <span>Papan Pemuka</span>
+                    <small>Dashboard & Kitaran 1hb</small>
+                </div>
+            </a>
+            <a href="invoices.html" class="sidebar-link ">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span>Invois & Murid</span>
+                    <small>Murid, Invois & Resit</small>
+                </div>
+            </a>
+            <a href="expenses.html" class="sidebar-link ">
+                <i class="bi bi-wallet2"></i>
+                <div>
+                    <span>Perbelanjaan & Resit</span>
+                    <small>Belanja Operasi & Baucar</small>
+                </div>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width:34px;height:34px;">A</div>
+                <div class="overflow-hidden">
+                    <div class="small fw-bold text-white text-truncate js-user-name">Pentadbir</div>
+                    <div class="text-white-50 js-user-id" style="font-size:0.72rem;">Pentadbiran</div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-light w-100 js-logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i>Log Keluar / Logout
+            </button>
+        </div>
+    </aside>
+
+    <div class="offcanvas offcanvas-start offcanvas-navy" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+                <div class="sidebar-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                    <div class="fw-bold text-white">CELIK ILMU FinTrack</div>
+                    <small class="text-white-50">Pusat Tuisyen MA &amp; Mior</small>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <nav>
+                <div class="nav-section-label">Menu Utama</div>
+                
+            <a href="dashboard.html" class="sidebar-link active">
+                <i class="bi bi-speedometer2"></i>
+                <div>
+                    <span>Papan Pemuka</span>
+                    <small>Dashboard & Kitaran 1hb</small>
+                </div>
+            </a>
+            <a href="invoices.html" class="sidebar-link ">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span>Invois & Murid</span>
+                    <small>Murid, Invois & Resit</small>
+                </div>
+            </a>
+            <a href="expenses.html" class="sidebar-link ">
+                <i class="bi bi-wallet2"></i>
+                <div>
+                    <span>Perbelanjaan & Resit</span>
+                    <small>Belanja Operasi & Baucar</small>
+                </div>
+            </a>
+            </nav>
+            <div class="pt-3 border-top border-secondary">
+                <button type="button" class="btn btn-outline-light w-100 js-logout-btn">
+                    <i class="bi bi-box-arrow-right me-1"></i>Log Keluar / Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+        <div class="main-panel">
+            <header class="topbar d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Buka Menu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0 text-dark">Papan Pemuka Kewangan / Financial Dashboard</h1>
+                        <small class="text-muted">Paparan ringkasan automatik setiap 1hb bulan baru &bull; Dikira terus daripada rekod Invois &amp; Perbelanjaan</small>
+                    </div>
+                </div>
+                <div class="d-none d-md-flex align-items-center gap-2">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                        <i class="bi bi-calendar-event me-1"></i>Auto-Rollover Setiap 1hb
+                    </span>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <div id="rolloverBanner" class="alert alert-info border-info d-none d-flex align-items-center justify-content-between gap-3 mb-4 shadow-sm" role="alert">
+                    <div class="d-flex align-items-center gap-2 small">
+                        <i class="bi bi-calendar2-check-fill fs-5 text-primary"></i>
+                        <span><strong>Kitaran 1hb Bulan Baru Aktif:</strong> Papan pemuka di bawah memaparkan bulan semasa yang baharu. Rekod bulan sebelumnya telah disimpan secara automatik di bahagian bawah halaman.</span>
+                    </div>
+                    <button type="button" class="btn-close" onclick="this.parentElement.classList.add('d-none')" aria-label="Tutup"></button>
+                </div>
+
+                <!-- Active Month Summary Strip -->
+                <div class="surface-card p-3 mb-4 bg-white border-start border-4 border-primary">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary fw-bold mb-1" id="activeMonthCode">Kitaran Semasa 1hb</span>
+                            <h2 class="h4 fw-extrabold mb-0 text-dark" id="activeMonthTitle">Bulan Semasa</h2>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 small">
+                            <div class="px-3 py-2 rounded bg-light border">
+                                <span class="text-muted d-block">Kutipan Yuran Diterima</span>
+                                <strong class="text-success fs-6" id="statMonthCollected">RM 0.00</strong>
+                            </div>
+                            <div class="px-3 py-2 rounded bg-light border">
+                                <span class="text-muted d-block">Yuran Belum Dijelaskan</span>
+                                <strong class="text-danger fs-6" id="statMonthPending">RM 0.00</strong>
+                            </div>
+                            <div class="px-3 py-2 rounded bg-light border">
+                                <span class="text-muted d-block">Jumlah Bil Utiliti &amp; Makanan</span>
+                                <strong class="text-primary fs-6" id="statMonthChecklistTotal">RM 0.00</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Read-Only Student Summary Cards -->
+                <section aria-label="Ringkasan Status Yuran Pelajar" class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="kpi-card">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <div class="text-muted small fw-bold text-uppercase">Jumlah Pelajar / Total Students</div>
+                                        <small class="text-muted">Jumlah murid berdaftar bulan semasa</small>
+                                    </div>
+                                    <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></div>
+                                </div>
+                                <div class="mt-2 d-flex align-items-center justify-content-between">
+                                    <div class="kpi-big-number text-dark" id="displayTotalStudents">0</div>
+                                    <a href="invoices.html" class="btn btn-sm btn-outline-primary">Urus Murid &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="kpi-card border-success border-opacity-25">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <div class="text-success small fw-bold text-uppercase">✅ Pelajar Selesai Bayar / Paid</div>
+                                        <small class="text-muted" id="paidProgressText">0% selesai bayar bulan ini</small>
+                                    </div>
+                                    <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-check-circle-fill"></i></div>
+                                </div>
+                                <div class="mt-2 d-flex align-items-center justify-content-between">
+                                    <div class="kpi-big-number text-success" id="displayPaidStudents">0</div>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Selesai Bayar</span>
+                                </div>
+                                <div class="progress mt-3" style="height: 6px;">
+                                    <div id="paidProgressBar" class="progress-bar bg-success" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="kpi-card border-danger border-opacity-25">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <div class="text-danger small fw-bold text-uppercase">❌ Pelajar Belum Bayar / Unpaid</div>
+                                        <small class="text-muted">Menunggu jelaskan bayaran yuran</small>
+                                    </div>
+                                    <div class="kpi-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-circle-fill"></i></div>
+                                </div>
+                                <div class="mt-2 d-flex align-items-center justify-content-between">
+                                    <div class="kpi-big-number text-danger" id="displayUnpaidStudents">0</div>
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Belum Bayar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Read-Only Monthly Operating Expense Status (Tick & Cross) -->
+                <section class="surface-card p-3 p-md-4 mb-4" aria-label="Status Perbelanjaan Bulanan">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h3 class="h6 fw-bold mb-1 text-dark">
+                                <i class="bi bi-ui-checks-grid text-primary me-2"></i>Status Perbelanjaan Operasi Bulan Semasa (Tick ✅ &amp; Pangkah ❌)
+                            </h3>
+                            <p class="text-muted small mb-0">Status dikemaskini secara automatik berdasarkan rekod pada halaman <a href="expenses.html" class="fw-semibold text-decoration-none">Perbelanjaan &amp; Resit</a>.</p>
+                        </div>
+                        <span id="checklistProgressBadge" class="badge bg-primary px-3 py-2">0 / 4 Selesai</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-modern align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Kategori Perbelanjaan / Expense Item</th>
+                                    <th>Rujukan / Catatan Semasa</th>
+                                    <th class="text-end">Amaun Semasa (RM)</th>
+                                    <th class="text-center">Status Bayaran</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activeChecklistBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Interactive Data Visualisation Section (Chart.js) -->
+                <section class="row g-4 mb-4" aria-label="Visualisasi Kewangan">
+                    <div class="col-lg-7">
+                        <div class="surface-card p-3 p-md-4 h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0 text-dark">Aliran Kutipan Yuran vs Kos Operasi (6 Bulan)</h3>
+                                    <small class="text-muted">Monthly Fee Collection vs Operating Expenditure (Chart.js)</small>
+                                </div>
+                                <span class="badge bg-light text-dark border">Data Sebenar</span>
+                            </div>
+                            <div style="height: 290px;">
+                                <canvas id="cashflowChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="surface-card p-3 p-md-4 h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0 text-dark">Trend Bil Elektrik TNB &amp; Utiliti Premis</h3>
+                                    <small class="text-muted">Berdasarkan sejarah bil premis Jalan BBN 5/3B</small>
+                                </div>
+                                <a href="expenses.html" class="btn btn-sm btn-link text-decoration-none p-0">Lihat Resit &rarr;</a>
+                            </div>
+                            <div style="height: 290px;">
+                                <canvas id="utilityTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BOTTOM SECTION: Previous Months Archive -->
+                <section class="surface-card p-3 p-md-4" aria-label="Arkib Rekod Bulan Sebelumnya">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+                        <div>
+                            <h3 class="h6 fw-bold mb-1 text-dark">
+                                <i class="bi bi-clock-history text-secondary me-2"></i>Rekod Bulan-Bulan Sebelumnya / Previous Months Archive
+                            </h3>
+                            <p class="text-muted small mb-0">Setiap kali masuk <strong>1hb bulan baru</strong>, rekod bulan lepas disimpan secara automatik di bahagian bawah ini.</p>
+                        </div>
+                        <span id="archiveCountBadge" class="badge bg-secondary px-3 py-2">Arkib Bulanan</span>
+                    </div>
+
+                    <div id="previousMonthsContainer"></div>
+                </section>
+            </main>
+
+            
+    <footer class="app-footer">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <strong>PUSAT TUISYEN CELIK ILMU MA &amp; MIOR</strong> &bull; PT8054 Jalan BBN 5/3B Desa Jasmin Avenue Shop, 71800 Nilai, Negeri Sembilan.
+                <div class="small text-muted mt-1">Dibangunkan oleh: <strong>Mior Muhammad Firdaus Bin Muhamad Fadzli (2024626416)</strong> &bull; IMS566 Advanced Web Design Development &amp; Content Management</div>
+            </div>
+            <div>
+                <span class="badge bg-light text-secondary border"><i class="bi bi-browser-chrome me-1 text-primary"></i>Google Chrome Compatible &bull; IMS566</span>
+            </div>
+        </div>
+    </footer>
+    
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

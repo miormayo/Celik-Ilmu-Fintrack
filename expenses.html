@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rekod Perbelanjaan Operasi & Simpanan Gambar Resit Pusat Tuisyen Celik Ilmu MA & Mior.">
+    <meta name="author" content="Mior Muhammad Firdaus Bin Muhamad Fadzli (2024626416) - IMS566">
+    <title>Perbelanjaan &amp; Resit | Celik Ilmu FinTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="protected">
+    <div class="app-wrapper" id="expensesRoot">
+        
+    <aside class="sidebar-desktop">
+        <div class="sidebar-brand d-flex align-items-center gap-3">
+            <div class="sidebar-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+                <div class="fw-bold text-white lh-sm">CELIK ILMU</div>
+                <small class="text-white-50" style="font-size:0.74rem;">FinTrack MA &amp; Mior</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+            <div class="nav-section-label">Menu Pengurusan / Main Menu</div>
+            
+            <a href="dashboard.html" class="sidebar-link ">
+                <i class="bi bi-speedometer2"></i>
+                <div>
+                    <span>Papan Pemuka</span>
+                    <small>Dashboard & Kitaran 1hb</small>
+                </div>
+            </a>
+            <a href="invoices.html" class="sidebar-link ">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span>Invois & Murid</span>
+                    <small>Murid, Invois & Resit</small>
+                </div>
+            </a>
+            <a href="expenses.html" class="sidebar-link active">
+                <i class="bi bi-wallet2"></i>
+                <div>
+                    <span>Perbelanjaan & Resit</span>
+                    <small>Belanja Operasi & Baucar</small>
+                </div>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width:34px;height:34px;">A</div>
+                <div class="overflow-hidden">
+                    <div class="small fw-bold text-white text-truncate js-user-name">Pentadbir</div>
+                    <div class="text-white-50 js-user-id" style="font-size:0.72rem;">Pentadbiran</div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-light w-100 js-logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i>Log Keluar / Logout
+            </button>
+        </div>
+    </aside>
+
+    <div class="offcanvas offcanvas-start offcanvas-navy" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+                <div class="sidebar-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                    <div class="fw-bold text-white">CELIK ILMU FinTrack</div>
+                    <small class="text-white-50">Pusat Tuisyen MA &amp; Mior</small>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <nav>
+                <div class="nav-section-label">Menu Utama</div>
+                
+            <a href="dashboard.html" class="sidebar-link ">
+                <i class="bi bi-speedometer2"></i>
+                <div>
+                    <span>Papan Pemuka</span>
+                    <small>Dashboard & Kitaran 1hb</small>
+                </div>
+            </a>
+            <a href="invoices.html" class="sidebar-link ">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span>Invois & Murid</span>
+                    <small>Murid, Invois & Resit</small>
+                </div>
+            </a>
+            <a href="expenses.html" class="sidebar-link active">
+                <i class="bi bi-wallet2"></i>
+                <div>
+                    <span>Perbelanjaan & Resit</span>
+                    <small>Belanja Operasi & Baucar</small>
+                </div>
+            </a>
+            </nav>
+            <div class="pt-3 border-top border-secondary">
+                <button type="button" class="btn btn-outline-light w-100 js-logout-btn">
+                    <i class="bi bi-box-arrow-right me-1"></i>Log Keluar / Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+        <div class="main-panel">
+            <header class="topbar d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Buka Menu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0 text-dark">Perbelanjaan Operasi &amp; Simpanan Resit / Expenses</h1>
+                        <small class="text-muted">Rekod tarikh keluar perbelanjaan bil api, air, internet, makanan, sewa, gaji &amp; snap gambar resit</small>
+                    </div>
+                </div>
+                <button type="button" id="btnOpenNewExpense" class="btn btn-primary fw-bold shadow-sm">
+                    <i class="bi bi-camera-fill me-1"></i>Rekod Belanja &amp; Snap Resit
+                </button>
+            </header>
+
+            <main class="content-container">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="kpi-card">
+                            <div class="text-muted small fw-bold text-uppercase">Jumlah Perbelanjaan Dipaparkan</div>
+                            <div class="h4 fw-extrabold text-dark mt-1 mb-0" id="expKpiTotal">RM 0.00</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="kpi-card">
+                            <div class="text-success small fw-bold text-uppercase">✅ Perbelanjaan Selesai Dibayar</div>
+                            <div class="h4 fw-extrabold text-success mt-1 mb-0" id="expKpiPaid">RM 0.00</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="kpi-card">
+                            <div class="text-danger small fw-bold text-uppercase">❌ Bil Belum Dijelaskan</div>
+                            <div class="h4 fw-extrabold text-danger mt-1 mb-0" id="expKpiUnpaid">RM 0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="surface-card p-3 p-md-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                                <input type="text" id="expSearchInput" class="form-control" placeholder="Cari vendor (cth: TNB), no. bil/invois, atau nota...">
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <select id="expCategoryFilter" class="form-select">
+                                <option value="all">Semua Kategori / All Categories</option>
+                                <option value="Bil Elektrik">⚡ Bil Elektrik</option>
+                                <option value="Bil Air">💧 Bil Air</option>
+                                <option value="Bil Internet">🌐 Bil Internet</option>
+                                <option value="Perbelanjaan Makanan">🍱 Perbelanjaan Makanan</option>
+                                <option value="Sewa Premis">🏢 Sewa Premis</option>
+                                <option value="Gaji Tutor">👩‍🏫 Gaji Tutor</option>
+                                <option value="Lain-lain">📦 Lain-lain Operasi</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <select id="expStatusFilter" class="form-select">
+                                <option value="all">Semua Status</option>
+                                <option value="paid">✅ Selesai Bayar</option>
+                                <option value="unpaid">❌ Belum Bayar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-modern align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Tarikh Bil / Belanja</th>
+                                    <th>Kategori</th>
+                                    <th>Vendor &amp; No. Rujukan</th>
+                                    <th>Amaun (RM)</th>
+                                    <th>Status (Klik Tukar)</th>
+                                    <th class="text-center">Simpanan Resit</th>
+                                    <th class="text-end">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expensesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            
+    <footer class="app-footer">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <strong>PUSAT TUISYEN CELIK ILMU MA &amp; MIOR</strong> &bull; PT8054 Jalan BBN 5/3B Desa Jasmin Avenue Shop, 71800 Nilai, Negeri Sembilan.
+                <div class="small text-muted mt-1">Dibangunkan oleh: <strong>Mior Muhammad Firdaus Bin Muhamad Fadzli (2024626416)</strong> &bull; IMS566 Advanced Web Design Development &amp; Content Management</div>
+            </div>
+            <div>
+                <span class="badge bg-light text-secondary border"><i class="bi bi-browser-chrome me-1 text-primary"></i>Google Chrome Compatible &bull; IMS566</span>
+            </div>
+        </div>
+    </footer>
+    
+        </div>
+    </div>
+
+    <div class="modal fade" id="expenseFormModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <form id="expenseForm" class="modal-content">
+                <div class="modal-header bg-light">
+                        <h5 class="modal-title fw-bold" id="expenseModalTitle">Rekod Perbelanjaan Operasi &amp; Simpan Resit</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editExpenseId">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Tarikh Bil / Keluar Belanja</label>
+                                <input type="date" id="expDate" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Kategori Operasi</label>
+                                <select id="expCategory" class="form-select" required>
+                                    <option value="Bil Elektrik">Bil Elektrik</option>
+                                    <option value="Bil Air">Bil Air</option>
+                                    <option value="Bil Internet">Bil Internet</option>
+                                    <option value="Perbelanjaan Makanan">Perbelanjaan Makanan</option>
+                                    <option value="Sewa Premis">Sewa Premis</option>
+                                    <option value="Gaji Tutor">Gaji Tutor</option>
+                                    <option value="Lain-lain">Lain-lain</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Amaun (RM)</label>
+                                <input type="number" step="0.01" min="0" id="expAmount" class="form-control fw-bold" placeholder="0.00" required>
+                            </div>
+
+                            <div class="col-md-7">
+                                <label class="form-label small fw-bold">Nama Penerima / Syarikat / Vendor</label>
+                                <input type="text" id="expVendor" class="form-control" placeholder="Contoh: Tenaga Nasional Berhad (TNB)" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label small fw-bold">No. Invois / No. Resit</label>
+                                <input type="text" id="expRefNo" class="form-control" placeholder="Contoh: 006986660385">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Status Pembayaran</label>
+                                <select id="expStatus" class="form-select">
+                                    <option value="paid">✅ Selesai Dibayar (Paid)</option>
+                                    <option value="unpaid">❌ Belum Dibayar (Unpaid)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6" id="expPaidDateWrap">
+                                <label class="form-label small fw-bold text-success">Tarikh Selesai Bayar</label>
+                                <input type="date" id="expPaidDate" class="form-control">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Catatan Tambahan</label>
+                                <textarea id="expNotes" rows="2" class="form-control" placeholder="Butiran penggunaan / tempoh bil..."></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="p-3 rounded border bg-light">
+                                    <label for="expReceiptInput" class="form-label small fw-bold mb-1">
+                                        <i class="bi bi-camera-fill text-primary me-1"></i>Snap Gambar Resit / Muat Naik Fail Imej (JPG, PNG)
+                                    </label>
+                                    <input type="file" id="expReceiptInput" class="form-control form-control-sm" accept="image/*" capture="environment">
+                                    <small class="text-muted d-block mt-1">Di telefon pintar, klik untuk terus ambil gambar menggunakan kamera; di komputer Chrome, pilih gambar resit daripada folder.</small>
+
+                                    <div id="receiptPreviewWrap" class="mt-3 d-none">
+                                        <div class="d-flex align-items-center justify-content-between mb-1">
+                                            <span class="badge bg-success">Gambar Resit Sedia Disimpan</span>
+                                            <button type="button" id="btnClearReceiptImg" class="btn btn-sm btn-outline-danger">Buang Gambar</button>
+                                        </div>
+                                        <img id="receiptPreviewImg" src="" alt="Pratonton Resit" class="img-fluid rounded border" style="max-height: 210px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary fw-bold"><i class="bi bi-save me-1"></i>Simpan Rekod &amp; Resit</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="receiptVaultModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-receipt-cutoff me-2"></i>Simpanan Resit &amp; Baucar Perbelanjaan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body p-4" id="receiptVaultModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" id="btnPrintReceiptChrome" class="btn btn-primary fw-bold">
+                        <i class="bi bi-printer me-1"></i>Cetak Salinan Resit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chromePrintContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/expenses.js"></script>
+</body>
+</html>
