@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pengurusan Pendaftaran Murid, Edit Detail Mandatori, Dokumen Sokongan, Penjanaan Invois & Resit Rasmi Pusat Tuisyen Celik Ilmu MA & Mior.">
+    <meta name="author" content="Mior Muhammad Firdaus Bin Muhamad Fadzli (2024626416) - IMS566">
+    <title>Invois &amp; Murid | Celik Ilmu FinTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="protected" data-title-key="title_invoices">
+    <div class="app-wrapper" id="invoicesRoot">
+        
+    <aside class="sidebar-desktop">
+        <div class="sidebar-brand d-flex align-items-center gap-3">
+            <div class="sidebar-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+                <div class="fw-bold text-white lh-sm">CELIK ILMU</div>
+                <small class="text-white-50" style="font-size:0.74rem;">FinTrack MA &amp; Mior</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+            <div class="nav-section-label" data-i18n="nav_section_main">Menu Pengurusan</div>
+            
+            <a href="dashboard.html" class="sidebar-link ">
+                <i class="bi bi-speedometer2"></i>
+                <div>
+                    <span data-i18n="nav_dash_title">Papan Pemuka</span>
+                    <small data-i18n="nav_dash_sub">Ringkasan & Kitaran 1hb</small>
+                </div>
+            </a>
+            <a href="invoices.html" class="sidebar-link active">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span data-i18n="nav_inv_title">Invois & Murid</span>
+                    <small data-i18n="nav_inv_sub">Murid, Invois & Resit</small>
+                </div>
+            </a>
+            <a href="expenses.html" class="sidebar-link ">
+                <i class="bi bi-wallet2"></i>
+                <div>
+                    <span data-i18n="nav_exp_title">Perbelanjaan & Resit</span>
+                    <small data-i18n="nav_exp_sub">Belanja Operasi & Baucar</small>
+                </div>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width:34px;height:34px;">A</div>
+                <div class="overflow-hidden">
+                    <div class="small fw-bold text-white text-truncate js-user-name">Pentadbir</div>
+                    <div class="text-white-50 js-user-id" style="font-size:0.72rem;">Pentadbiran</div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-light w-100 js-logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i><span data-i18n="btn_logout">Log Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="offcanvas offcanvas-start offcanvas-navy" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+                <div class="sidebar-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                    <div class="fw-bold text-white">CELIK ILMU FinTrack</div>
+                    <small class="text-white-50">Pusat Tuisyen MA &amp; Mior</small>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <nav>
+                <div class="nav-section-label" data-i18n="nav_section_main">Menu Pengurusan</div>
+                
+            <a href="dashboard.html" class="sidebar-link ">
+                <i class="bi bi-speedometer2"></i>
+                <div>
+                    <span data-i18n="nav_dash_title">Papan Pemuka</span>
+                    <small data-i18n="nav_dash_sub">Ringkasan & Kitaran 1hb</small>
+                </div>
+            </a>
+            <a href="invoices.html" class="sidebar-link active">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span data-i18n="nav_inv_title">Invois & Murid</span>
+                    <small data-i18n="nav_inv_sub">Murid, Invois & Resit</small>
+                </div>
+            </a>
+            <a href="expenses.html" class="sidebar-link ">
+                <i class="bi bi-wallet2"></i>
+                <div>
+                    <span data-i18n="nav_exp_title">Perbelanjaan & Resit</span>
+                    <small data-i18n="nav_exp_sub">Belanja Operasi & Baucar</small>
+                </div>
+            </a>
+            </nav>
+            <div class="pt-3 border-top border-secondary">
+                <button type="button" class="btn btn-outline-light w-100 js-logout-btn">
+                    <i class="bi bi-box-arrow-right me-1"></i><span data-i18n="btn_logout">Log Keluar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+        <div class="main-panel">
+            <header class="topbar d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Buka Menu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0 text-dark" data-i18n="inv_heading">Invois &amp; Senarai Murid</h1>
+                        <small class="text-muted" data-i18n-html="inv_subheading_html">Isi lengkap semua maklumat mandatori dalam <strong>Edit Detail</strong> sebelum klik <strong>Jana Invois</strong> atau <strong>Jana Resit</strong></small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="lang-switch-group" role="group" aria-label="Language Switcher">
+                        <button type="button" class="lang-switch-btn js-lang-btn active" data-lang="bm">BM</button>
+                        <button type="button" class="lang-switch-btn js-lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <button type="button" id="btnGenerateCombinedInvoice" class="btn btn-outline-dark btn-sm fw-semibold py-2 px-3" disabled>
+                        <i class="bi bi-files me-1"></i><span data-i18n="btn_combined_inv">Invois Gabungan</span> (<span id="selectedStudentsCount">0</span>)
+                    </button>
+                    <button type="button" id="btnOpenRegisterStudent" class="btn btn-primary btn-sm fw-bold shadow-sm py-2 px-3">
+                        <i class="bi bi-person-plus-fill me-1"></i><span data-i18n="btn_reg_student">Daftar Nama Murid</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="text-muted small fw-bold text-uppercase" data-i18n="inv_kpi_shown">Murid Dipaparkan</div>
+                            <div class="h4 fw-extrabold text-primary mt-1 mb-0" id="stuKpiCount">0 Murid</div>
+                            <small class="text-muted" data-i18n="inv_kpi_shown_sub">Senarai berdaftar</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="text-muted small fw-bold text-uppercase" data-i18n="inv_kpi_total_charges">Jumlah Keseluruhan Caj</div>
+                            <div class="h4 fw-extrabold text-dark mt-1 mb-0" id="stuKpiTotalRm">RM 0.00</div>
+                            <small class="text-muted" data-i18n="inv_kpi_total_sub">Yuran + Tuisyen + Overtime</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="text-success small fw-bold text-uppercase" data-i18n="inv_kpi_paid">✅ Selesai Bayar</div>
+                            <div class="h4 fw-extrabold text-success mt-1 mb-0" id="stuKpiPaidRm">RM 0.00</div>
+                            <small class="text-muted" id="stuKpiPaidSub">0 murid selesai bayar</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="text-danger small fw-bold text-uppercase" data-i18n="inv_kpi_unpaid">❌ Belum Bayar</div>
+                            <div class="h4 fw-extrabold text-danger mt-1 mb-0" id="stuKpiUnpaidRm">RM 0.00</div>
+                            <small class="text-muted" id="stuKpiUnpaidSub">0 murid belum bayar</small>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="surface-card p-3 p-md-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                                <input type="text" id="stuSearchInput" class="form-control" data-i18n-placeholder="ph_search_stu" placeholder="Cari nama murid, penjaga, Yuran/Bulan/001, atau Resit/Bulan/001...">
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <select id="stuStatusFilter" class="form-select">
+                                <option value="all" data-i18n="opt_all_status">Semua Status Bayaran</option>
+                                <option value="paid" data-i18n="opt_paid_only">✅ Selesai Bayar</option>
+                                <option value="unpaid" data-i18n="opt_unpaid_only">❌ Belum Bayar</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <select id="stuMonthFilter" class="form-select">
+                                <option value="all" data-i18n="opt_all_months">Semua Bulan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-modern align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="width: 42px;">
+                                        <input type="checkbox" id="checkAllStudents" class="form-check-input">
+                                    </th>
+                                    <th data-i18n="th_stu_info">Nama Murid &amp; Rujukan Invois / Resit</th>
+                                    <th data-i18n="th_stu_fees">Pecahan Caj (Yuran / Tuisyen / Overtime)</th>
+                                    <th data-i18n="th_stu_total">Jumlah (RM)</th>
+                                    <th data-i18n="th_stu_status">Status Bayaran</th>
+                                    <th class="text-end" data-i18n="th_stu_actions">Tindakan (Edit Detail / Jana Invois / Jana Resit)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsInvoiceTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            
+    <footer class="app-footer">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <strong>PUSAT TUISYEN CELIK ILMU MA &amp; MIOR</strong> &bull; PT8054 Jalan BBN 5/3B Desa Jasmin Avenue Shop, 71800 Nilai, Negeri Sembilan.
+                <div class="small text-muted mt-1"><span data-i18n="footer_dev_by">Dibangunkan oleh:</span> <strong>Mior Muhammad Firdaus Bin Muhamad Fadzli (2024626416)</strong> &bull; IMS566</div>
+            </div>
+            <div>
+                <span class="badge bg-light text-secondary border"><i class="bi bi-browser-chrome me-1 text-primary"></i><span data-i18n="badge_chrome">Serasi Google Chrome • IMS566</span></span>
+            </div>
+        </div>
+    </footer>
+    
+        </div>
+    </div>
+
+    <!-- Modal 1: Daftar Nama Murid -->
+    <div class="modal fade" id="registerStudentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <form id="registerStudentForm" class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-person-plus-fill text-primary me-2"></i><span data-i18n="mdl_reg_stu_title">Daftar Nama Murid Baru</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="regStuName" class="form-label small fw-bold"><span data-i18n="lbl_stu_fullname">Nama Penuh Murid</span> <span class="text-danger">*</span></label>
+                        <input type="text" id="regStuName" class="form-control" data-i18n-placeholder="ph_stu_fullname" placeholder="Contoh: Muhammad Adam bin Ali" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="regStuMonthKey" class="form-label small fw-bold"><span data-i18n="lbl_reg_month">Bulan Yuran / Pendaftaran</span> <span class="text-danger">*</span></label>
+                        <input type="month" id="regStuMonthKey" class="form-control" required>
+                    </div>
+                    <small class="text-muted d-block" data-i18n-html="mdl_reg_stu_note_html">Selepas mendaftar nama murid, tetingkap <strong>Edit Detail</strong> akan dibuka untuk mengisi maklumat penjaga, yuran, tuisyen, overtime, dan dokumen sokongan.</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="btn_cancel">Batal</button>
+                    <button type="submit" class="btn btn-primary fw-bold" data-i18n="btn_reg_and_edit">Daftar &amp; Buka Edit Detail</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Edit Detail Murid & Bayaran (Scrollable + Semua Mandatori) -->
+    <div class="modal fade" id="editDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <form id="editDetailForm" class="modal-content" novalidate>
+                <div class="modal-header bg-light">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0"><i class="bi bi-pencil-square text-primary me-2"></i><span data-i18n="mdl_ed_title">Edit Detail Murid &amp; Bayaran (Semua Mandatori)</span></h5>
+                        <small class="text-muted" data-i18n-html="mdl_ed_sub_html">Semua ruangan bertanda <span class="text-danger">*</span> wajib dilengkapkan sebelum boleh klik <strong>Jana Invois</strong> atau <strong>Jana Resit</strong>.</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body" id="editDetailModalBody">
+                    <input type="hidden" id="edStudentId">
+                    <div id="editDetailAlert" class="alert alert-danger d-none small" role="alert"></div>
+
+                    <h6 class="fw-bold text-uppercase small text-primary mb-2" data-i18n="sec_a_guardian">A. Maklumat Murid &amp; Bapa / Ibu / Penjaga (Mandatori)</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="edStudentName" class="form-label small fw-bold"><span data-i18n="lbl_stu_name">Nama Murid</span> <span class="text-danger">*</span></label>
+                            <input type="text" id="edStudentName" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="edGuardianName" class="form-label small fw-bold"><span data-i18n="lbl_guardian_name">Nama Bapa / Ibu / Penjaga</span> <span class="text-danger">*</span></label>
+                            <input type="text" id="edGuardianName" class="form-control" placeholder="En. Ahmad / Pn. Siti" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="edPhone" class="form-label small fw-bold"><span data-i18n="lbl_phone_num">Nombor Telefon</span> <span class="text-danger">*</span></label>
+                            <input type="text" id="edPhone" class="form-control" placeholder="019-2837465" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="edAddress" class="form-label small fw-bold"><span data-i18n="lbl_full_address">Alamat Lengkap</span> <span class="text-danger">*</span></label>
+                            <input type="text" id="edAddress" class="form-control" data-i18n-placeholder="ph_full_address" placeholder="No. Rumah, Jalan, Taman, Poskod & Bandar" required>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold text-uppercase small text-primary mb-2" data-i18n="sec_b_fees">B. Pecahan Caj: Yuran, Tuisyen &amp; Overtime (Mandatori)</h6>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <div class="fee-input-card">
+                                <label for="edYuranFee" class="fw-bold text-primary mb-2 d-block">
+                                    <span data-i18n="lbl_fee_yuran">1. Yuran (RM)</span> <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text fw-bold">RM</span>
+                                    <input type="number" step="0.01" min="0" id="edYuranFee" class="form-control form-control-lg fw-bold text-end" placeholder="0.00" required>
+                                </div>
+                                <small class="text-muted d-block mt-1" data-i18n="hint_fee_yuran">Isi 0 jika tiada caj yuran asas.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="fee-input-card">
+                                <label for="edTuitionFee" class="fw-bold text-dark mb-2 d-block">
+                                    <span data-i18n="lbl_fee_tuisyen">2. Tuisyen (RM)</span> <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text fw-bold">RM</span>
+                                    <input type="number" step="0.01" min="0" id="edTuitionFee" class="form-control form-control-lg fw-bold text-end" placeholder="0.00" required>
+                                </div>
+                                <input type="text" id="edTuitionNote" class="form-control form-control-sm" data-i18n-placeholder="ph_tuition_subj" placeholder="Subjek tuisyen (cth: Tuisyen Jawi)">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="fee-input-card">
+                                <label for="edOvertimeFee" class="fw-bold text-warning-emphasis mb-2 d-block">
+                                    <span data-i18n="lbl_fee_ot">3. Overtime (RM)</span> <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text fw-bold">RM</span>
+                                    <input type="number" step="0.01" min="0" id="edOvertimeFee" class="form-control form-control-lg fw-bold text-end" placeholder="0.00" required>
+                                </div>
+                                <small class="text-muted d-block mt-1" data-i18n="hint_fee_ot">Isi 0 jika tiada caj overtime.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="total-banner-box d-flex justify-content-between align-items-center mb-4">
+                        <span class="fw-bold text-uppercase small" data-i18n="lbl_grand_total_banner">Jumlah Keseluruhan (Yuran + Tuisyen + Overtime)</span>
+                        <span class="h4 fw-extrabold mb-0 text-white" id="edCalculatedTotal">RM 0.00</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <div class="p-3 rounded border bg-light h-100">
+                                <label for="edSupportDocInput" class="form-label small fw-bold mb-1">
+                                    <i class="bi bi-paperclip text-primary me-1"></i><span data-i18n="lbl_upload_support">Upload Dokumen Sokongan (Imej / PDF)</span> <span class="text-danger">*</span>
+                                </label>
+                                <input type="file" id="edSupportDocInput" class="form-control form-control-sm" accept="image/*,.pdf">
+                                <div id="edSupportDocStatus" class="mt-2 small"></div>
+                                <img id="edSupportDocImg" src="" alt="Dokumen Sokongan" class="img-fluid rounded border mt-2 d-none" style="max-height: 150px;">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="p-3 rounded border bg-light h-100">
+                                <div class="row g-2">
+                                    <div class="col-sm-6">
+                                        <label for="edMonthKey" class="form-label small fw-bold"><span data-i18n="lbl_record_month">Bulan Rekod</span> <span class="text-danger">*</span></label>
+                                        <input type="month" id="edMonthKey" class="form-control form-control-sm" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="edIssueDate" class="form-label small fw-bold"><span data-i18n="lbl_issue_date">Tarikh Keluar Invois</span> <span class="text-danger">*</span></label>
+                                        <input type="date" id="edIssueDate" class="form-control form-control-sm" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="edSessionLabel" class="form-label small fw-bold" data-i18n="lbl_session_day">Hari / Sesi</label>
+                                        <input type="text" id="edSessionLabel" class="form-control form-control-sm" value="Sebulan">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="edStatus" class="form-label small fw-bold" data-i18n="lbl_pay_status">Status Bayaran</label>
+                                        <select id="edStatus" class="form-select form-select-sm fw-semibold">
+                                            <option value="unpaid" data-i18n="opt_unpaid_only">❌ Belum Bayar</option>
+                                            <option value="paid" data-i18n="opt_paid_only">✅ Selesai Bayar</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="edPaidExtraBox" class="row g-2 mt-2 pt-2 border-top d-none">
+                                    <div class="col-sm-6">
+                                        <label for="edPaidDate" class="form-label small fw-bold text-success" data-i18n="lbl_paid_date">Tarikh Terima Bayaran</label>
+                                        <input type="date" id="edPaidDate" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="edPaymentMethod" class="form-label small fw-bold text-success" data-i18n="lbl_pay_method">Kaedah Bayaran</label>
+                                        <select id="edPaymentMethod" class="form-select form-select-sm">
+                                            <option value="Online Transfer - Bank Rakyat">Online Transfer - Bank Rakyat</option>
+                                            <option value="DuitNow QR / FPX">DuitNow QR / FPX</option>
+                                            <option value="Tunai di Kaunter">Tunai / Cash</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="btn_cancel">Batal</button>
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        <i class="bi bi-check2-circle me-1"></i><span data-i18n="btn_save_edit_detail">Simpan Edit Detail</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Pengesahan Bayaran Untuk Jana Resit -->
+    <div class="modal fade" id="receiptPaymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <form id="receiptPaymentForm" class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-receipt me-2"></i><span data-i18n="mdl_rcp_confirm_title">Pengesahan Bayaran Untuk Jana Resit</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="rcpTargetStudentId">
+                    <div class="p-2 rounded bg-light border small fw-bold mb-3" id="rcpStudentSummary"></div>
+                    <div class="mb-3">
+                        <label for="rcpPaidDateInput" class="form-label small fw-bold"><span data-i18n="lbl_paid_date">Tarikh Terima Bayaran</span> <span class="text-danger">*</span></label>
+                        <input type="date" id="rcpPaidDateInput" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="rcpMethodInput" class="form-label small fw-bold" data-i18n="lbl_pay_method">Kaedah Bayaran</label>
+                        <select id="rcpMethodInput" class="form-select">
+                            <option value="Online Transfer - Bank Rakyat">Online Transfer - Bank Rakyat (2235253078)</option>
+                            <option value="DuitNow QR / FPX">DuitNow QR / FPX</option>
+                            <option value="Tunai di Kaunter">Tunai / Cash</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="btn_cancel">Batal</button>
+                    <button type="submit" class="btn btn-success fw-bold" data-i18n="btn_confirm_and_rcp">Sahkan Bayaran &amp; Jana Resit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Pratonton Invois / Resit Rasmi & Cetakan PDF -->
+    <div class="modal fade" id="docPreviewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold" id="docPreviewModalTitle">Pratonton Dokumen Rasmi</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light p-3 p-md-4" id="docPreviewContainer"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btn_close">Tutup</button>
+                    <button type="button" id="btnPrintDocChrome" class="btn btn-primary fw-bold">
+                        <i class="bi bi-printer-fill me-1"></i><span data-i18n="btn_print_pdf">Cetak / Simpan PDF (Google Chrome)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Paparan Dokumen Sokongan -->
+    <div class="modal fade" id="supportDocPreviewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" id="supportDocModalTitle" data-i18n="mdl_support_doc_title">Dokumen Sokongan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="supportDocPreviewBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btn_close">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chromePrintContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/invoices.js"></script>
+</body>
+</html>
